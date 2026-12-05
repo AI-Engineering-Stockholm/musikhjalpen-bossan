@@ -1,4 +1,4 @@
-"""bössan – öppnar AI Engineering Stockholms bössa för Musikhjälpen 2026.
+"""bössan – öppnar AI Engineering in Stockholms bössa för Musikhjälpen 2026.
 
 Inga beroenden, inga nätverksanrop, ingen telemetri. Den gör två saker:
 skriver ut ett hjärta och öppnar en hårdkodad https-länk i din webbläsare.
@@ -8,7 +8,9 @@ import os
 import sys
 import webbrowser
 
-BOSSA_URL = "https://bossan.musikhjalpen.se/"  # TODO: byt till bössans egen adress när den är publicerad
+VERSION = "1.1.0"
+BOSSA_URL = "https://bossan.musikhjalpen.se/"  # byts till bössans egen adress när den är publicerad
+REPO = "github.com/AI-Engineering-Stockholm/musikhjalpen-bossan"
 
 HEART = [
     ".XX...XX.",
@@ -21,19 +23,64 @@ HEART = [
     "....X....",
 ]
 
+BANNER = [
+    "",
+    "          ▄▄  ▄▄",
+    "██████╗  ██████╗ ███████╗███████╗ █████╗ ███╗   ██╗",
+    "██╔══██╗██╔═══██╗██╔════╝██╔════╝██╔══██╗████╗  ██║",
+    "██████╔╝██║   ██║███████╗███████╗███████║██╔██╗ ██║",
+    "██╔══██╗██║   ██║╚════██║╚════██║██╔══██║██║╚██╗██║",
+    "██████╔╝╚██████╔╝███████║███████║██║  ██║██║ ╚████║",
+    "╚═════╝  ╚═════╝ ╚══════╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝",
+]
+
 
 def main() -> None:
     args = sys.argv[1:]
     use_color = sys.stdout.isatty() and "NO_COLOR" not in os.environ
 
-    def red(s: str) -> str:
-        return f"\x1b[38;2;255;77;94m{s}\x1b[0m" if use_color else s
+    def rgb(r, g, b):
+        return lambda s: f"\x1b[38;2;{r};{g};{b}m{s}\x1b[0m" if use_color else s
+
+    red = rgb(255, 77, 94)
 
     def dim(s: str) -> str:
         return f"\x1b[2m{s}\x1b[0m" if use_color else s
 
+    def bold(s: str) -> str:
+        return f"\x1b[1m{s}\x1b[0m" if use_color else s
+
+    def gradient(i: int, n: int):
+        t = i / (n - 1) if n > 1 else 0
+        start, end = (255, 77, 94), (255, 160, 110)
+        return rgb(*(round(a + (b - a) * t) for a, b in zip(start, end)))
+
+    def heart_row(row: str) -> str:
+        return row.replace("X", "██").replace(".", "  ")
+
     if "-h" in args or "--help" in args:
-        print("Användning: bossan [--print]\n\n  --print, -p   skriv bara ut länken, öppna ingen webbläsare")
+        print()
+        for i, row in enumerate(HEART):
+            print("  " + red(heart_row(row)) + "   " + gradient(i, len(HEART))(BANNER[i]))
+        print()
+        print("  " + bold("AI Engineering in Stockholm × Musikhjälpen 2026"))
+        print("  För psykisk hälsa i krig och kris")
+        print()
+        print("  " + bold("Användning"))
+        print("    uvx --from git+https://" + REPO + " bossan " + dim("[flagga]"))
+        print()
+        print("  " + bold("Flaggor"))
+        print("    " + dim("(ingen)") + "          skriver ut hjärtat och öppnar bössan")
+        print("    -p, --print      skriver bara ut länken")
+        print("    -v, --version    visar versionen")
+        print("    -h, --help       visar den här hjälpen")
+        print()
+        print("  " + dim("Källkod  " + REPO))
+        print()
+        return
+
+    if "-v" in args or "--version" in args:
+        print(VERSION)
         return
 
     if "-p" in args or "--print" in args:
@@ -42,9 +89,9 @@ def main() -> None:
 
     print()
     for row in HEART:
-        print("  " + red(row.replace("X", "██").replace(".", "  ")))
+        print("  " + red(heart_row(row)))
     print()
-    print("  AI Engineering Stockholm skramlar för Musikhjälpen 2026")
+    print("  AI Engineering in Stockholm skramlar för Musikhjälpen 2026")
     print("  För psykisk hälsa i krig och kris")
     print()
     print("  → Öppnar bössan i webbläsaren …")

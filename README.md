@@ -1,11 +1,11 @@
 # bössan
 
-AI Engineering Stockholm skramlar för **Musikhjälpen 2026 – för psykisk hälsa i krig och kris**.
+AI Engineering in Stockholm skramlar för **Musikhjälpen 2026 – för psykisk hälsa i krig och kris**.
 
 Vi bygger med AI, så bössan finns förstås som kommando. Det fungerar på macOS, Windows och Linux:
 
 ```sh
-npx github:AI-Engineering-Stockholm/musikhjalpen-bossan
+npx -y github:AI-Engineering-Stockholm/musikhjalpen-bossan
 ```
 
 Python i stället för Node:
@@ -14,7 +14,11 @@ Python i stället för Node:
 uvx --from git+https://github.com/AI-Engineering-Stockholm/musikhjalpen-bossan bossan
 ```
 
-Verktyget skriver ut ett hjärta och öppnar bössan i din webbläsare. Det är allt. På en server utan webbläsare: lägg till `--print` så skrivs bara länken ut.
+`-y` gör att npx inte frågar innan det kör. Verktyget skriver ut ett hjärta och öppnar bössan i din webbläsare. Det är allt.
+
+- `--help` visar hjälpen (med lite ASCII-konst)
+- `--print` skriver bara ut länken, för servrar utan webbläsare
+- `--version` visar versionen
 
 ## Vad koden gör (och inte gör)
 
@@ -24,6 +28,6 @@ Verktyget skriver ut ett hjärta och öppnar bössan i din webbläsare. Det är 
 
 ## Vart går pengarna?
 
-Allt som ges i bössan går till Radiohjälpens insamling Musikhjälpen 2026. Efter Musikhjälpenveckan fördelar Radiohjälpen pengarna till granskade organisationer som arbetar med temat, till exempel trygga platser, psykosocialt stöd, psykologisk första hjälp och lek och kreativa aktiviteter för barn och unga. Vi i AI Engineering Stockholm hanterar inga pengar själva.
+Allt som ges i bössan går till Radiohjälpens insamling Musikhjälpen 2026. Efter Musikhjälpenveckan fördelar Radiohjälpen pengarna till granskade organisationer som arbetar med temat, till exempel trygga platser, psykosocialt stöd, psykologisk första hjälp och lek och kreativa aktiviteter för barn och unga. Vi i AI Engineering in Stockholm hanterar inga pengar själva.
 
 Hellre utan terminal? Gå direkt till bössan: https://bossan.musikhjalpen.se/
