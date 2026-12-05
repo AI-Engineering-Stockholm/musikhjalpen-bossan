@@ -1,0 +1,15 @@
+{
+  "name": "musikhjalpen-bossan",
+  "version": "1.0.0",
+  "description": "Öppnar AI Engineering Stockholms bössa för Musikhjälpen 2026 i webbläsaren.",
+  "bin": {
+    "bossan": "bossan.js"
+  },
+  "files": [
+    "bossan.js"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  }
+}
