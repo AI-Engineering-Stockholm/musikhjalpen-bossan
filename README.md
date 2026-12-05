@@ -24,7 +24,7 @@ uvx --from git+https://github.com/AI-Engineering-Stockholm/musikhjalpen-bossan b
 
 ## Vad koden gör (och inte gör)
 
-- Öppnar en hårdkodad https-länk till bössan på bossan.musikhjalpen.se.
+- Öppnar en hårdkodad https-länk till bössan: https://bossan.musikhjalpen.se/ai-engineering-boessan
 - Inga beroenden, inga install-skript, inga nätverksanrop, ingen telemetri.
 - Hela verktyget är [`bossan.js`](bossan.js) (Node) och [`bossan.py`](bossan.py) (Python). Läs dem innan du kör, det tar en minut.
 
@@ -32,4 +32,4 @@ uvx --from git+https://github.com/AI-Engineering-Stockholm/musikhjalpen-bossan b
 
 Allt som ges i bössan går till Radiohjälpens insamling Musikhjälpen 2026. Efter Musikhjälpenveckan fördelar Radiohjälpen pengarna till granskade organisationer som arbetar med temat, till exempel trygga platser, psykosocialt stöd, psykologisk första hjälp och lek och kreativa aktiviteter för barn och unga. Vi i AI Engineering in Stockholm hanterar inga pengar själva.
 
-Hellre utan terminal? Gå direkt till bössan: https://bossan.musikhjalpen.se/
+Hellre utan terminal? Gå direkt till bössan: https://bossan.musikhjalpen.se/ai-engineering-boessan

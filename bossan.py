@@ -8,8 +8,8 @@ import os
 import sys
 import webbrowser
 
-VERSION = "1.1.0"
-BOSSA_URL = "https://bossan.musikhjalpen.se/"  # byts till bössans egen adress när den är publicerad
+VERSION = "1.1.1"
+BOSSA_URL = "https://bossan.musikhjalpen.se/ai-engineering-boessan"
 REPO = "github.com/AI-Engineering-Stockholm/musikhjalpen-bossan"
 
 HEART = [

@@ -7,8 +7,8 @@
 const { spawn } = require('child_process');
 const os = require('os');
 
-const VERSION = '1.1.0';
-const BOSSA_URL = 'https://bossan.musikhjalpen.se/'; // byts till bössans egen adress när den är publicerad
+const VERSION = '1.1.1';
+const BOSSA_URL = 'https://bossan.musikhjalpen.se/ai-engineering-boessan';
 const REPO = 'github.com/AI-Engineering-Stockholm/musikhjalpen-bossan';
 
 const HEART = [
