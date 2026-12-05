@@ -1,5 +1,7 @@
 # bössan
 
+![AI Engineering in Stockholm skramlar för Musikhjälpen 2026 – terminalkommandot och ett rött pixelhjärta](musikhjalpen-bossan.png)
+
 AI Engineering in Stockholm skramlar för **Musikhjälpen 2026 – för psykisk hälsa i krig och kris**.
 
 Vi bygger med AI, så bössan finns förstås som kommando. Det fungerar på macOS, Windows och Linux:
